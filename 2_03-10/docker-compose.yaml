@@ -1,11 +1,18 @@
 services:
   backend:
-    image: whatsupdock2050/backend
     container_name: backend
+    image: whatsupdock2050/backend
+    environment:
+      - REDIS_HOST=cache
+      - REQUEST_ORIGIN=http://localhost:5001
     ports:
       - 127.0.0.1:8080:8080
+    restart: unless-stopped
   frontend:
-    image: whatsupdock2050/frontend
     container_name: frontend
+    image: whatsupdock2050/frontend
     ports:
       - 127.0.0.1:5001:5001
+  cache:
+    container_name: cache
+    image: redis
