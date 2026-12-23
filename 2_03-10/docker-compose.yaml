@@ -15,8 +15,6 @@ services:
   cache:
     container_name: cache
     image: redis
-    volumes:
-      - redis-data:/data
   db:
     container_name: db
     environment:
@@ -26,12 +24,9 @@ services:
     image: postgres:18
     restart: unless-stopped
     volumes:
-      - database:/var/lib/postgresql
+      - ./database:/var/lib/postgresql
   frontend:
     container_name: frontend
     image: whatsupdock2050/frontend
     ports:
       - 127.0.0.1:5001:5001
-volumes:
-  redis-data:
-  database:
