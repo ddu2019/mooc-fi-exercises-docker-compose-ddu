@@ -1,18 +1,37 @@
 services:
   backend:
     container_name: backend
-    image: whatsupdock2050/backend
     environment:
-      - REDIS_HOST=cache
-      - REQUEST_ORIGIN=http://localhost:5001
+      POSTGRES_DATABASE: ddu_test
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD: ddu_test
+      POSTGRES_USER: ddu_test
+      REDIS_HOST: cache
+      REQUEST_ORIGIN: http://localhost:5001
+    image: whatsupdock2050/backend
     ports:
       - 127.0.0.1:8080:8080
     restart: unless-stopped
+  cache:
+    container_name: cache
+    image: redis
+    volumes:
+      - redis-data:/data
+  db:
+    container_name: db
+    environment:
+      POSTGRES_DB: ddu_test
+      POSTGRES_PASSWORD: ddu_test
+      POSTGRES_USER: ddu_test
+    image: postgres:18
+    restart: unless-stopped
+    volumes:
+      - database:/var/lib/postgresql
   frontend:
     container_name: frontend
     image: whatsupdock2050/frontend
     ports:
       - 127.0.0.1:5001:5001
-  cache:
-    container_name: cache
-    image: redis
+volumes:
+  redis-data:
+  database:
