@@ -9,8 +9,6 @@ services:
       REDIS_HOST: cache
       REQUEST_ORIGIN: http://localhost:8000
     image: whatsupdock2050/backend
-    ports:
-      - 127.0.0.1:8080:8080
     restart: unless-stopped
   cache:
     container_name: cache
