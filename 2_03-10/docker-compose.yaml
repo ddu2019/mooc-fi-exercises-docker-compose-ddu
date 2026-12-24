@@ -6,12 +6,12 @@ services:
       POSTGRES_HOST: db
       POSTGRES_PASSWORD: ddu_test
       POSTGRES_USER: ddu_test
-      REDIS_HOST: cache
+      REDIS_HOST: redis
       REQUEST_ORIGIN: http://localhost:8000
     image: whatsupdock2050/backend
     restart: unless-stopped
-  cache:
-    container_name: cache
+  redis:
+    container_name: redis
     image: redis
   db:
     container_name: db
@@ -25,9 +25,9 @@ services:
       - ./database:/var/lib/postgresql
   frontend:
     container_name: frontend
-    image: whatsupdock2050/frontend
-  reverse-proxy:
-    container_name: reverse-proxy
+    image: whatsupdock2050/frontend:v2
+  nginx:
+    container_name: nginx
     depends_on:
       - backend
       - frontend
