@@ -1,0 +1,15 @@
+services:
+  devops-tools:
+    command: sleep infinity
+    container_name: devops
+    image: utils-bin:ddu-test
+    networks:
+      - minikube-network
+    volumes:
+      - .kube:/home/ddu/.kube
+      - .minikube:/home/ddu/.minikube
+
+networks:
+  minikube-network:
+    external:
+      name: minikube
